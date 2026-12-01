@@ -22,31 +22,13 @@ Answer in your own words. Where a question asks for output, paste it in a code b
 
 <!-- replace this line with your answer -->
 
-### Q3. What does `HttpPutResponseHopLimit 1` change for a container running on the instance? Where would you set 2 on purpose?
+### Q3. Paste the output of `./verify.sh`. It must end with **ALL CHECKS PASSED**.
 
 **Your answer:**
 
 <!-- replace this line with your answer -->
 
-### Q4. Show the role's permission policy. What could an attacker do with the stolen credentials before you fixed it and after?
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q5. The security group allowed SSH from your IP only. Why is that better than `0.0.0.0/0`, and what do you do when your IP changes?
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q6. Paste the output of `./verify.sh`. It must end with **ALL CHECKS PASSED**.
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q7. **Tear down.** Paste the output of `./verify-teardown.sh`. It must end with **TEARDOWN VERIFIED**.
+### Q4. **Tear down.** Paste the output of `./verify-teardown.sh`. It must end with **TEARDOWN VERIFIED**.
 
 **Your answer:**
 
