@@ -1,18 +1,14 @@
 # LAB | AWS EC2: The Instance That Leaked Its Keys
 
+**In short:** any program on an EC2 server can ask a special local address for the server's AWS credentials. You first use that trick yourself on your own server, then you close it.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a Clippy server set up the old, unsafe way (IMDSv1, a role with too many rights) | the same server where that request fails, the role trimmed down, and a clean teardown |
+
 ## The situation
 
-```text
-RED TEAM REPORT - finding 1 of 1                          severity: critical
-Target    : a Clippy web server, public, with an IAM role attached
-Entry     : the app fetches any URL a user gives it
-Payload   : http://169.254.169.254/latest/meta-data/iam/security-credentials/
-Result    : the server's temporary credentials, copied out in one request
-Impact    : used from a laptop elsewhere for hours before anyone noticed
-Technique : SSRF to the instance metadata service (IMDS)
-```
-
-That address is not on the internet. It is the **instance metadata service**, reachable only from inside the server, and it hands the server's IAM role credentials to anyone who asks from there. The report is real in shape and the target is yours: in Act 1 you **repeat the attack** on a server you own, so you understand it. In Act 2 you write the defence in three layers: **IMDSv2**, a hop limit of 1, and a role with almost no permissions.
+A security test broke into a Clippy server with one request: the app fetches any URL a user gives it, so the tester asked it for `http://169.254.169.254/...`, the **instance metadata service**, which hands out the server's IAM credentials to anything running on the server. This trick is called **SSRF**. In **Act 1** you repeat the attack on a server you own, so you see exactly how it works. In **Act 2** you close the hole in three layers.
 
 > **Your mission**
 > - Launch a Clippy server exactly the way it was launched that day (IMDSv1 allowed, a role that is too generous)
