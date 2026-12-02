@@ -20,6 +20,19 @@ A security test broke into a Clippy server with one request: the app fetches any
 
 ---
 
+## Words you will meet
+
+| Word | In plain words |
+|------|----------------|
+| **EC2** | a virtual server in AWS |
+| **instance metadata service (IMDS)** | a small web service every EC2 server can reach at `169.254.169.254`, from inside only. It tells the server about itself, including the **temporary credentials of its role** |
+| **instance role** | an IAM role attached to a server, so programs on it can call AWS without any key file |
+| **SSRF** | "server-side request forgery": tricking a server into making a request for you, for example to its own metadata address |
+| **IMDSv1 / IMDSv2** | the old way (one plain GET) and the new way (a `PUT` first, to get a token, then a `GET` with the token) |
+| **hop limit** | how many network hops the token answer may travel. At 1 it cannot leave the server |
+
+---
+
 ## Part 0 - Launch the vulnerable server
 
 1. **Fork** this repository, clone it, and read `setup.sh` before you run it: it creates a key pair, a role, a security group and the server. Notice the line with `--metadata-options` and the role policy it attaches.
@@ -52,7 +65,15 @@ curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/
 curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/<role-name-from-the-line-above>
 ```
 
-You get `AccessKeyId`, `SecretAccessKey`, `Token` and an `Expiration`. Copy them **out of the server** and use them from your own laptop, in a shell where you export the three variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`:
+The first call prints the **name** of the role (one line); the second prints a JSON document with `AccessKeyId`, `SecretAccessKey`, `Token` and an `Expiration`. Copy those three values **out of the server** and use them from your own laptop, in a shell where you export them (the `Token` goes into `AWS_SESSION_TOKEN`):
+
+```bash
+export AWS_ACCESS_KEY_ID=...
+export AWS_SECRET_ACCESS_KEY=...
+export AWS_SESSION_TOKEN=...
+```
+
+Then ask AWS who you are:
 
 ```bash
 aws sts get-caller-identity
