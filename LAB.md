@@ -80,7 +80,13 @@ aws sts get-caller-identity
 aws s3 ls
 ```
 
-You are now "the server", from anywhere in the world, until the credentials expire. Unset the variables.
+You are now "the server", from anywhere in the world, until the credentials expire (they last a few hours, so a command that fails later with `ExpiredToken` is normal, not a bug). Unset the variables:
+
+```bash
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+```
+
+If you skip this, every later `aws` command in that shell runs as the server's role instead of as you.
 
 > **Think** What could the attacker do with the role as it was created (`AmazonS3ReadOnlyAccess`)? What if the developers had given the role `AdministratorAccess` "to make it work"?
 
