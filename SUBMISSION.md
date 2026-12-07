@@ -1,6 +1,6 @@
 # Submission
 
-Fork URL: <!-- paste the URL of your fork here -->
+https://github.com/Roshniponnappa/devops-lab-aws-ec2-imdsv2
 
 ## Files to commit
 
@@ -26,7 +26,24 @@ Answer in your own words. Where a question asks for output, paste it in a code b
 
 **Your answer:**
 
-<!-- replace this line with your answer -->
+<!-- replace this line with yoshni@DESKTOP-LE5R97E:~/devops-lab-aws-ec2-imdsv2$ ./verify.sh
+Your handle (from your IAM user name): roshni
+== The server ==
+PASS  one running server tagged lab=aws-ec2-imdsv2 and student=roshni
+PASS  IMDSv2 is REQUIRED (HttpTokens = required)
+PASS  the hop limit is 1 (a container or a proxy one hop away cannot reach the metadata service)
+PASS  the metadata service is still enabled (the role must keep working)
+PASS  a role is attached through an instance profile
+PASS  the role has no AWS managed policy (the broad AmazonS3ReadOnlyAccess is gone)
+PASS  any permission it still has is narrow: no '*' in actions or resources (an empty policy is fine)
+PASS  SSH (22) is allowed from one /32 address only
+PASS  only ports 22 and 80 are open
+== The attack, from inside the server ==
+PASS  IMDSv1 (a plain GET, the way an SSRF bug makes it) is refused with 401
+PASS  IMDSv2 (PUT for a token, then GET with the token) still works: 200
+PASS  Clippy still answers on port 80
+
+ALL CHECKS PASSED (12/12)our answer -->
 
 ### Q4. **Tear down.** Paste the output of `./verify-teardown.sh`. It must end with **TEARDOWN VERIFIED**.
 
